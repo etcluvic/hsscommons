@@ -58,9 +58,11 @@ $this->css()
 				<?php
 				}
 				$cls = (($cls == 'even') ? 'odd' : 'even');
+				$titleKey = 'PLG_MEMBERS_MESSAGES_ACTION_' . strtoupper($component->action);
+				$title = Lang::hasKey($titleKey) ? Lang::txt($titleKey) : $component->title;
 				?>
 				<tr class="<?php echo $cls; ?>">
-					<th scope="col"><?php echo $this->escape($component->title); ?></th>
+					<th scope="col"><?php echo $this->escape($title); ?></th>
 					<?php echo plgMembersMessages::selectMethod($this->notimethods, $component->action, $this->settings[$component->action]['methods'], $this->settings[$component->action]['ids']); ?>
 				</tr>
 			<?php
