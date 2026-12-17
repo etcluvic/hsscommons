@@ -90,8 +90,9 @@ $memberAccess = \Hubzero\User\Group\Helper::getPluginAccess($this->group, 'membe
 		{
 			$value = implode('<br />', $value);
 		}
+		$label = $field->get('label');
 		echo '<div class="input-wrap" id="input-' . $field->get('name') . '">';
-		echo '<h4>' . $field->get('label') . '</h4>';
+		echo '<h4>' . (Lang::hasKey($label) ? Lang::txt($label) : $label) . '</h4>';
 		echo '<div class="input-value">';
 		echo $value;
 		echo '</div>';
